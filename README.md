@@ -22,7 +22,7 @@ Aplikasi Web Pemesanan Kuliner Restoran **Sejenak Rasa** dengan Panel Admin Teri
 
 3. **Keamanan & Standar Teknis**:
    - Integrasi Bootstrap 5 secara hibrida (menjaga visual kustomisasi asli tetap indah).
-   - Pemisahan file konfigurasi database utama (`config.php` di root direktori).
+   - Pemisahan file konfigurasi database utama (`config.php` di dalam folder `includes/`).
    - Enkripsi password menggunakan `password_hash()` (bcrypt) & verifikasi `password_verify()`.
    - Pencegahan XSS dengan filter input keluaran `htmlspecialchars()`.
    - Penggunaan **PDO Prepared Statements** untuk mencegah SQL Injection.
@@ -45,20 +45,17 @@ Aplikasi Web Pemesanan Kuliner Restoran **Sejenak Rasa** dengan Panel Admin Teri
 2.  **Konfigurasi Database**:
     *   Buka **phpMyAdmin** atau koneksi client database Anda (HeidiSQL, DBeaver, dll).
     *   Buat database baru dengan nama: `sejenak_rasa`.
-    *   Eksekusi script database yang berada di dalam folder `/Query` dengan urutan sebagai berikut:
-        1.  `1_ddl_migration.sql` (Membuat skema tabel)
-        2.  `2_views_functions_triggers.sql` (Membuat views, functions, & triggers database)
-        3.  `3_sample_data.sql` (Mengisi data contoh default)
-        *   *(Opsional)* File `4_complex_queries.sql` berisi contoh kueri join kompleks yang digunakan dalam aplikasi.
+    *   Eksekusi script database `database.sql` yang berada di root direktori untuk membuat skema tabel, view, function, trigger, dan mengimpor seeder data contoh default.
 
 3.  **Setup Kredensial Database**:
-    *   Salin file `config.php.example` di root direktori, lalu ganti namanya menjadi `config.php`.
-    *   Buka `config.php` dan sesuaikan pengaturan host, nama database, username, dan password MySQL Anda jika berbeda dari default Laragon.
+    *   Salin file `includes/config.php.example` di dalam folder `includes/`, lalu ganti namanya menjadi `includes/config.php`.
+    *   Buka `includes/config.php` dan sesuaikan pengaturan host, nama database, username, dan password MySQL Anda jika berbeda dari default Laragon.
 
 4.  **Akses Aplikasi via Web Browser**:
     Buka browser Anda dan akses tautan berikut:
     *   Halaman Utama Pelanggan: `http://localhost/UAS PBD X PPW/UAS PBD X PPW/`
-    *   Halaman Dashboard Admin: `http://localhost/UAS PBD X PPW/UAS PBD X PPW/admin/`
+    *   Halaman Katalog Menu: `http://localhost/UAS PBD X PPW/UAS PBD X PPW/pages/menu.php`
+    *   Halaman Dashboard Admin: `http://localhost/UAS PBD X PPW/UAS PBD X PPW/pages/admin/`
     *   **Akun Login Admin**:
         *   *Username*: `admin`
         *   *Password*: `admin123`
@@ -70,28 +67,29 @@ Aplikasi Web Pemesanan Kuliner Restoran **Sejenak Rasa** dengan Panel Admin Teri
 ```text
 UAS PBD X PPW/
 │
-├── admin/                  # Halaman pengelolaan sistem oleh admin (Dashboard, Menu, Orders)
 ├── assets/                 # Aset statis aplikasi
 │   ├── css/                # Stylesheet kustom (style.css)
-│   ├── images/             # Gambar & logo statis (mock QRIS, logo resto)
-│   └── js/                 # Skrip logika JavaScript (app.js & admin_validation.js)
+│   ├── js/                 # Skrip logika JavaScript (app.js & admin_validation.js)
+│   └── img/                # Gambar, logo, & folder unggahan foto
+│       ├── menu/           # Foto menu hidangan yang diunggah
+│       └── payments/       # Gambar bukti transfer pembayaran dari pelanggan
 │
-├── config/                 # Folder konfigurasi lama
-│   └── db.php              # Wrapper untuk menyertakan config.php dari root
+├── includes/               # Berkas includes penting
+│   ├── config.php          # Konfigurasi koneksi PDO utama (exclude dari Git)
+│   ├── config.php.example  # Template panduan konfigurasi database
+│   ├── header.php          # Navbar & head HTML
+│   └── footer.php          # Footer HTML
 │
-├── includes/               # Template re-usable header & footer
-├── uploads/                # Direktori penyimpanan file unggahan (dinonaktifkan di Git)
-│   ├── menu/               # Foto menu hidangan yang diunggah
-│   └── payments/           # Gambar bukti transfer pembayaran dari pelanggan
+├── pages/                  # Halaman-halaman transaksi & admin PHP
+│   ├── admin/              # Dashboard, Menu CRUD, & Kelola Pesanan Admin
+│   ├── menu.php            # Katalog hidangan pelanggan (Search & Pagination)
+│   ├── cart.php            # Halaman keranjang belanja pelanggan (Validasi Form JS)
+│   ├── cart_action.php     # File pemrosesan aksi keranjang belanja
+│   ├── checkout.php        # File pemrosesan transaksi pesanan baru
+│   └── payment.php         # Halaman petunjuk & konfirmasi pembayaran
 │
-├── Query/                  # Berkas SQL DDL, DML, Seeder, dan Kueri Kompleks
-│
-├── config.php              # Konfigurasi koneksi PDO utama (sensitif, diabaikan Git)
-├── config.php.example      # Template panduan konfigurasi database
 ├── index.php               # Halaman beranda utama pelanggan
-├── menu.php                # Katalog hidangan pelanggan (Search & Pagination)
-├── cart.php                # Halaman keranjang belanja pelanggan (Validasi Form JS)
-├── checkout.php            # File pemrosesan transaksi pesanan baru
-├── payment.php             # Halaman petunjuk & konfirmasi pembayaran
+├── database.sql            # Ekspor database lengkap (DDL, views, triggers, seeders)
+├── .gitignore              # Berkas pengabaian Git
 └── README.md               # Dokumentasi panduan proyek
 ```
