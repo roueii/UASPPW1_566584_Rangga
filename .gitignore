@@ -1,23 +1,16 @@
-# .gitignore
-# UAS PBD X PPW - Sejenak Rasa
-
-# Exclude sensitive configuration files
 includes/config.php
 
-# Exclude uploaded media assets (user generated content)
 assets/img/menu/*
 assets/img/payments/*
 !assets/img/menu/.gitkeep
 !assets/img/payments/.gitkeep
 
-# OS specific files
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
 .directory
 
-# IDEs and editors
 .idea/
 .vscode/
 *.suo
