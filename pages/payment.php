@@ -1,6 +1,6 @@
 <?php
-// pages/payment.php
-// Halaman Petunjuk & Konfirmasi Pembayaran Pelanggan
+
+
 
 include '../includes/config.php';
 include '../includes/header.php';

@@ -1,27 +1,27 @@
 <?php
-// pages/menu.php
-// Katalog Menu dengan Fitur Search & Pagination Sederhana (Bootstrap + Custom CSS)
+
+
 
 include_once '../includes/config.php';
 include '../includes/header.php';
 
-// Pagination setup
+
 $limit = 6;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 if ($page < 1) $page = 1;
 $offset = ($page - 1) * $limit;
 
-// Search setup
+
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 
 try {
     if ($search !== '') {
-        // Count total with search
+        
         $stmt_count = $pdo->prepare("SELECT COUNT(*) FROM menu WHERE nama_menu LIKE ?");
         $stmt_count->execute(["%$search%"]);
         $total_items = $stmt_count->fetchColumn();
 
-        // Fetch items with search
+        
         $stmt = $pdo->prepare("SELECT * FROM menu WHERE nama_menu LIKE :search ORDER BY status_menu DESC, nama_menu ASC LIMIT :limit OFFSET :offset");
         $stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
         $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
@@ -29,10 +29,10 @@ try {
         $stmt->execute();
         $menus = $stmt->fetchAll();
     } else {
-        // Count total without search
+        
         $total_items = $pdo->query("SELECT COUNT(*) FROM menu")->fetchColumn();
 
-        // Fetch items without search
+        
         $stmt = $pdo->prepare("SELECT * FROM menu ORDER BY status_menu DESC, nama_menu ASC LIMIT :limit OFFSET :offset");
         $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
         $stmt->bindValue(':offset', (int)$offset, PDO::PARAM_INT);
@@ -54,7 +54,7 @@ try {
     <div class="section-divider"></div>
 </section>
 
-<!-- Search Form Section (Bootstrap Style) -->
+
 <div class="container mb-5">
     <form action="menu.php" method="GET" class="row justify-content-center">
         <div class="col-12 col-md-6">
@@ -91,7 +91,7 @@ try {
         </div>
     </div>
 <?php else: ?>
-    <!-- Grid Menu Hidangan -->
+    
     <div class="menu-grid">
         <?php foreach ($menus as $menu): ?>
             <?php 
@@ -131,7 +131,7 @@ try {
         <?php endforeach; ?>
     </div>
 
-    <!-- Bootstrap Pagination Navigation -->
+    
     <?php if ($total_pages > 1): ?>
         <div class="container d-flex justify-content-center mt-5">
             <nav aria-label="Navigasi Halaman">

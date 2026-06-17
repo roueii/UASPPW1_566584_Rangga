@@ -1,6 +1,6 @@
 <?php
-// admin/logout.php
-// Logout admin Sejenak Rasa
+
+
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

@@ -1,6 +1,6 @@
 <?php
-// includes/footer.php
-// Template footer dengan resolusi jalur dinamis
+
+
 ?>
 <footer>
     <div class="footer-content">
@@ -33,7 +33,7 @@
     </div>
 </footer>
 
-<!-- jQuery, Bootstrap 5 & Custom App JS -->
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<?php echo $root_prefix; ?>assets/js/app.js"></script>

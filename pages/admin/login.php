@@ -1,6 +1,6 @@
 <?php
-// pages/admin/login.php
-// Halaman Login Admin Sejenak Rasa
+
+
 
 include_once '../../includes/config.php';
 
@@ -8,7 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Redirect jika sudah login
+
 if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true) {
     header("Location: index.php");
     exit;
@@ -24,14 +24,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Username dan Password wajib diisi.";
     } else {
         try {
-            // Cari user dengan username 'admin'
+            
             $stmt = $pdo->prepare("SELECT * FROM pelanggan WHERE username = ?");
             $stmt->execute([$username]);
             $user = $stmt->fetch();
             
-            // Verifikasi password hash
+            
             if ($user && password_verify($password, $user['password'])) {
-                // Set session admin
+                
                 $_SESSION['admin_logged_in'] = true;
                 $_SESSION['admin_id'] = $user['id_pelanggan'];
                 $_SESSION['admin_name'] = $user['nama_pelanggan'];
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Admin - Sejenak Rasa</title>
-    <!-- Bootstrap 5 CSS CDN -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </div>
 
-<!-- Native JS Validation Script -->
+
 <script src="../../assets/js/admin_validation.js"></script>
 
 </body>

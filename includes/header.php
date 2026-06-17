@@ -1,6 +1,6 @@
 <?php
-// includes/header.php
-// Header template dengan penyesuaian jalur aset dan navigasi dinamis
+
+
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -15,7 +15,7 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
 
 $current_page = basename($_SERVER['PHP_SELF']);
 
-// Deteksi kedalaman folder dinamis untuk path relatif yang valid
+
 $root_prefix = '';
 if (strpos($_SERVER['PHP_SELF'], '/pages/admin/') !== false) {
     $root_prefix = '../../';
@@ -30,7 +30,7 @@ if (strpos($_SERVER['PHP_SELF'], '/pages/admin/') !== false) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sejenak Rasa - Nasi Ayam Bakar Nikmat</title>
     
-    <!-- Bootstrap 5 CSS CDN -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo $root_prefix; ?>assets/css/style.css">
 </head>

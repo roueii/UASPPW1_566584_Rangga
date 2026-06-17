@@ -1,6 +1,6 @@
 <?php
-// index.php
-// Halaman Beranda Pelanggan Sejenak Rasa
+
+
 
 include 'includes/header.php';
 ?>

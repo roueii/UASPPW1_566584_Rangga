@@ -1,6 +1,6 @@
 <?php
-// pages/admin/orders.php
-// Kelola & Update Status Pesanan Pelanggan
+
+
 
 include '../../includes/config.php';
 
@@ -17,7 +17,7 @@ $id_pesanan = isset($_GET['id_pesanan']) ? (int)$_GET['id_pesanan'] : 0;
 $msg = '';
 $msg_type = 'success';
 
-// Proses Update Status
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     $status_pesanan = $_POST['status_pesanan'];
     $status_pembayaran = $_POST['status_pembayaran'];
@@ -25,11 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     try {
         $pdo->beginTransaction();
         
-        // Update status pesanan
+        
         $stmt1 = $pdo->prepare("UPDATE pesanan SET status_pesanan = ? WHERE id_pesanan = ?");
         $stmt1->execute([$status_pesanan, $id_pesanan]);
         
-        // Update status pembayaran
+        
         $stmt2 = $pdo->prepare("UPDATE pembayaran SET status_pembayaran = ? WHERE id_pesanan = ?");
         $stmt2->execute([$status_pembayaran, $id_pesanan]);
         
@@ -45,11 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     }
 }
 
-// Fetch order list or detailed single order
+
 $order = null;
 $items = [];
 if ($id_pesanan > 0) {
-    // 1. Get detailed order (JOIN pesanan, pelanggan, pembayaran)
+    
     $stmt = $pdo->prepare("
         SELECT 
             o.*, p.nama_pelanggan, p.email, p.telepon, p.alamat,
@@ -63,7 +63,7 @@ if ($id_pesanan > 0) {
     $order = $stmt->fetch();
     
     if ($order) {
-        // 2. Get order items (JOIN detail_pesanan, menu)
+        
         $stmt_items = $pdo->prepare("
             SELECT d.*, m.nama_menu 
             FROM detail_pesanan d
@@ -74,7 +74,7 @@ if ($id_pesanan > 0) {
         $items = $stmt_items->fetchAll();
     }
 } else {
-    // Get all orders list
+    
     $stmt_all = $pdo->query("
         SELECT 
             o.id_pesanan, o.tanggal_pesanan, o.total_harga, o.status_pesanan,
@@ -93,7 +93,7 @@ if ($id_pesanan > 0) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Pesanan - Sejenak Rasa</title>
-    <!-- Bootstrap 5 CSS CDN -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
@@ -156,13 +156,13 @@ if ($id_pesanan > 0) {
     <?php endif; ?>
 
     <?php if ($order): ?>
-        <!-- VIEW 1: DETAILED SINGLE ORDER VIEW -->
+        
         <div style="margin-bottom: 20px;">
             <a href="orders.php" style="font-weight: 600; color: var(--primary); text-decoration: none;">&larr; Kembali ke Daftar Pesanan</a>
         </div>
         
         <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start;">
-            <!-- Kolom Kiri: Rincian Item & Pelanggan -->
+            
             <div>
                 <div class="card" style="margin-bottom: 24px;">
                     <h3 class="card-title">Rincian Pesanan #<?php echo $order['id_pesanan']; ?></h3>
@@ -217,9 +217,9 @@ if ($id_pesanan > 0) {
                 </div>
             </div>
 
-            <!-- Kolom Kanan: Verifikasi Pembayaran & Form Aksi -->
+            
             <div>
-                <!-- Form Update Status -->
+                
                 <div class="card" style="margin-bottom: 24px;">
                     <h3 class="card-title">Update Status Transaksi</h3>
                     <form action="orders.php?id_pesanan=<?php echo $id_pesanan; ?>" method="POST">
@@ -252,7 +252,7 @@ if ($id_pesanan > 0) {
                     </form>
                 </div>
 
-                <!-- Bukti Pembayaran Upload Inspector -->
+                
                 <div class="card">
                     <h3 class="card-title">Bukti Pembayaran</h3>
                     <?php if (empty($order['bukti_pembayaran'])): ?>
@@ -272,7 +272,7 @@ if ($id_pesanan > 0) {
         </div>
 
     <?php else: ?>
-        <!-- VIEW 2: ALL ORDERS LIST VIEW -->
+        
         <div class="card">
             <h3 class="card-title">Semua Pesanan Masuk</h3>
             <?php if (empty($all_orders)): ?>

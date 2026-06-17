@@ -1,12 +1,8 @@
-/**
- * assets/js/admin_validation.js
- * Validasi Form Sisi Klien menggunakan Native JavaScript
- * Memenuhi kriteria JS: addEventListener, confirm(), Manipulasi DOM pesan error inline
- */
+
 
 document.addEventListener('DOMContentLoaded', function() {
     
-    // --- 1. Validasi Form Login Admin ---
+    
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
         loginForm.addEventListener('submit', function(event) {
@@ -18,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const errUsername = document.getElementById('err-username');
             const errPassword = document.getElementById('err-password');
             
-            // Validasi Username
+            
             if (usernameInput.value.trim().length < 4) {
                 errUsername.textContent = 'Username minimal harus 4 karakter.';
                 errUsername.style.display = 'block';
@@ -29,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 usernameInput.style.borderColor = 'rgba(111, 190, 178, 0.4)';
             }
             
-            // Validasi Password
+            
             if (passwordInput.value.trim().length < 4) {
                 errPassword.textContent = 'Password minimal harus 4 karakter.';
                 errPassword.style.display = 'block';
@@ -41,12 +37,12 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             if (!isValid) {
-                event.preventDefault(); // Batalkan submit
+                event.preventDefault(); 
             }
         });
     }
 
-    // --- 2. Validasi Form Tambah / Edit Menu ---
+    
     const menuForm = document.getElementById('menuForm');
     if (menuForm) {
         menuForm.addEventListener('submit', function(event) {
@@ -60,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const errHarga = document.getElementById('err-harga');
             const errStok = document.getElementById('err-stok');
             
-            // Validasi Nama Menu
+            
             if (namaMenuInput.value.trim() === '') {
                 errNamaMenu.textContent = 'Nama menu wajib diisi.';
                 errNamaMenu.style.display = 'block';
@@ -71,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 namaMenuInput.style.borderColor = 'rgba(111, 190, 178, 0.4)';
             }
             
-            // Validasi Harga
+            
             const hargaVal = parseFloat(hargaInput.value);
             if (isNaN(hargaVal) || hargaVal <= 0) {
                 errHarga.textContent = 'Harga hidangan harus lebih besar dari 0.';
@@ -83,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 hargaInput.style.borderColor = 'rgba(111, 190, 178, 0.4)';
             }
 
-            // Validasi Stok
+            
             const stokVal = parseInt(stokInput.value);
             if (isNaN(stokVal) || stokVal < 0) {
                 errStok.textContent = 'Stok hidangan minimal adalah 0 porsi.';
@@ -96,17 +92,17 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             if (!isValid) {
-                event.preventDefault(); // Batalkan submit jika validasi gagal
+                event.preventDefault(); 
                 return;
             }
 
-            // Jika valid, munculkan JS confirm() sebelum submit
+            
             const actionInput = menuForm.querySelector('input[name="action"]');
             const actionText = (actionInput && actionInput.value === 'edit') ? 'menyimpan perubahan' : 'menambahkan menu baru';
             
             const konfirmasi = confirm(`Apakah Anda yakin ingin ${actionText} ini?`);
             if (!konfirmasi) {
-                event.preventDefault(); // Batalkan submit jika user membatalkan
+                event.preventDefault(); 
             }
         });
     }

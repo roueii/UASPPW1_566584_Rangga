@@ -1,6 +1,6 @@
 <?php
-// pages/admin/menu.php
-// Kelola Menu Restoran (CRUD UI, Foto Menu, Search, & Pagination Sederhana)
+
+
 
 include_once '../../includes/config.php';
 
@@ -13,16 +13,16 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
     exit;
 }
 
-$action = isset($_GET['action']) ? $_GET['action'] : 'list'; // 'list', 'add', 'edit'
+$action = isset($_GET['action']) ? $_GET['action'] : 'list'; 
 $id_menu = isset($_GET['id_menu']) ? (int)$_GET['id_menu'] : 0;
 $msg = isset($_SESSION['menu_msg']) ? $_SESSION['menu_msg'] : '';
 $msg_type = isset($_SESSION['menu_msg_type']) ? $_SESSION['menu_msg_type'] : 'success';
 
-// Hapus pesan setelah ditampilkan
+
 unset($_SESSION['menu_msg']);
 unset($_SESSION['menu_msg_type']);
 
-// Fetch data untuk edit
+
 $menu_data = null;
 if ($action === 'edit' && $id_menu > 0) {
     $stmt = $pdo->prepare("SELECT * FROM menu WHERE id_menu = ?");
@@ -36,23 +36,23 @@ if ($action === 'edit' && $id_menu > 0) {
     }
 }
 
-// Pagination setup
+
 $limit = 10;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 if ($page < 1) $page = 1;
 $offset = ($page - 1) * $limit;
 
-// Search setup
+
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 
 try {
     if ($search !== '') {
-        // Count total with search
+        
         $stmt_count = $pdo->prepare("SELECT COUNT(*) FROM menu WHERE nama_menu LIKE ?");
         $stmt_count->execute(["%$search%"]);
         $total_items = $stmt_count->fetchColumn();
 
-        // Fetch items with search
+        
         $stmt = $pdo->prepare("SELECT * FROM menu WHERE nama_menu LIKE :search ORDER BY nama_menu ASC LIMIT :limit OFFSET :offset");
         $stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
         $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
@@ -60,10 +60,10 @@ try {
         $stmt->execute();
         $menus = $stmt->fetchAll();
     } else {
-        // Count total without search
+        
         $total_items = $pdo->query("SELECT COUNT(*) FROM menu")->fetchColumn();
 
-        // Fetch items without search
+        
         $stmt = $pdo->prepare("SELECT * FROM menu ORDER BY nama_menu ASC LIMIT :limit OFFSET :offset");
         $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
         $stmt->bindValue(':offset', (int)$offset, PDO::PARAM_INT);
@@ -85,7 +85,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Menu - Sejenak Rasa</title>
-    <!-- Bootstrap 5 CSS CDN -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
@@ -148,7 +148,7 @@ try {
     <?php endif; ?>
 
     <?php if ($action === 'add' || $action === 'edit'): ?>
-        <!-- FORM ADD / EDIT MENU -->
+        
         <div style="margin-bottom: 20px;">
             <a href="menu.php" style="font-weight: 600; color: var(--primary); text-decoration: none;">&larr; Kembali ke Daftar Menu</a>
         </div>
@@ -219,14 +219,14 @@ try {
         </div>
 
     <?php else: ?>
-        <!-- ALL MENUS TABLE LIST -->
+        
         <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 2px solid var(--accent); padding-bottom: 12px;">
                 <h3 class="card-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Daftar Menu Hidangan</h3>
                 <a href="menu.php?action=add" class="btn-primary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration: none;">+ Tambah Menu Baru</a>
             </div>
             
-            <!-- Search Form for Admin -->
+            
             <form action="menu.php" method="GET" class="row mb-4">
                 <div class="col-12 col-md-4">
                     <div class="input-group">
@@ -297,7 +297,7 @@ try {
                     </table>
                 </div>
                 
-                <!-- Bootstrap Pagination Admin -->
+                
                 <?php if ($total_pages > 1): ?>
                     <div class="d-flex justify-content-center mt-4">
                         <nav aria-label="Navigasi Halaman Admin">
@@ -329,7 +329,7 @@ try {
 
 </div>
 
-<!-- Native JS Validation & UI Script -->
+
 <script src="../../assets/js/admin_validation.js"></script>
 
 </body>

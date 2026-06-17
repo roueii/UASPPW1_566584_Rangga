@@ -1,6 +1,6 @@
 <?php
-// pages/admin/index.php
-// Dashboard Utama Admin Sejenak Rasa
+
+
 
 include '../../includes/config.php';
 
@@ -8,18 +8,18 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Cek apakah admin sudah login
+
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
     header("Location: login.php");
     exit;
 }
 
-// 1. Ambil data Pendapatan Harian dari View 1 (view_pendapatan_harian)
+
 try {
     $stmt_revenue = $pdo->query("SELECT * FROM view_pendapatan_harian ORDER BY tanggal DESC LIMIT 7");
     $revenues = $stmt_revenue->fetchAll();
     
-    // Hitung total pendapatan keseluruhan
+    
     $stmt_total_rev = $pdo->query("SELECT SUM(total_pendapatan) as grand_total FROM view_pendapatan_harian");
     $grand_total = (float)$stmt_total_rev->fetch()['grand_total'];
 } catch (\PDOException $e) {
@@ -27,7 +27,7 @@ try {
     $grand_total = 0.0;
 }
 
-// 2. Ambil data Stok Menipis dari View 2 (view_peringatan_stok)
+
 try {
     $stmt_stock = $pdo->query("SELECT * FROM view_peringatan_stok");
     $low_stock_items = $stmt_stock->fetchAll();
@@ -35,7 +35,7 @@ try {
     $low_stock_items = [];
 }
 
-// 3. Ambil data Riwayat Pesanan dengan Kueri Kompleks (JOIN 5 Tabel)
+
 try {
     $stmt_orders = $pdo->query("
         SELECT 
@@ -69,7 +69,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - Sejenak Rasa</title>
-    <!-- Bootstrap 5 CSS CDN -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
@@ -114,7 +114,7 @@ try {
 </head>
 <body>
 
-<!-- Admin Header -->
+
 <div class="admin-header">
     <div>
         <h1>Sejenak Rasa - Control Panel</h1>
@@ -125,7 +125,7 @@ try {
     </div>
 </div>
 
-<!-- Admin Sub Navigation -->
+
 <div class="admin-nav-bar">
     <a href="index.php" class="active">📊 Dashboard</a>
     <a href="orders.php">🛒 Kelola Pesanan</a>
@@ -135,7 +135,7 @@ try {
 
 <div class="container">
     
-    <!-- Warning Stok Menipis (View 2) -->
+    
     <?php if (!empty($low_stock_items)): ?>
         <div class="card alert alert-danger border-danger" role="alert" style="background-color: rgba(224, 122, 95, 0.05); margin-bottom: 30px; padding: 20px;">
             <h3 style="color: var(--danger); display: flex; align-items: center; gap: 10px;">
@@ -154,9 +154,9 @@ try {
         </div>
     <?php endif; ?>
 
-    <!-- Statistik Panel -->
+    
     <div class="dashboard-grid">
-        <!-- Stat 1: Pendapatan -->
+        
         <div class="stat-card">
             <div class="stat-icon">💰</div>
             <div class="stat-info">
@@ -165,7 +165,7 @@ try {
             </div>
         </div>
         
-        <!-- Stat 2: Jumlah Stok Menipis -->
+        
         <div class="stat-card">
             <div class="stat-icon <?php echo !empty($low_stock_items) ? 'danger' : ''; ?>">⚠️</div>
             <div class="stat-info">
@@ -175,10 +175,10 @@ try {
         </div>
     </div>
 
-    <!-- Layout 2 Kolom -->
+    
     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px; align-items: start;">
         
-        <!-- Kolom Kiri: Riwayat Pesanan Terbaru (Complex JOIN Query) -->
+        
         <div class="card">
             <h3 class="card-title">10 Pesanan Terbaru (Query Kompleks Join 5 Tabel)</h3>
             <?php if (isset($orders_error)): ?>
@@ -229,7 +229,7 @@ try {
             <?php endif; ?>
         </div>
 
-        <!-- Kolom Kanan: Rekap Pendapatan Harian (View 1) -->
+        
         <div class="card">
             <h3 class="card-title">Pendapatan Harian (View 1)</h3>
             <?php if (empty($revenues)): ?>

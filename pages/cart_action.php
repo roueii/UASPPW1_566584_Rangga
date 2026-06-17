@@ -1,6 +1,6 @@
 <?php
-// pages/cart_action.php
-// Pemrosesan Aksi Keranjang AJAX
+
+
 
 header('Content-Type: application/json');
 include '../includes/config.php';

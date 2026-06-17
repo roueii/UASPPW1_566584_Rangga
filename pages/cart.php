@@ -1,6 +1,6 @@
 <?php
-// pages/cart.php
-// Halaman Keranjang Belanja Pelanggan
+
+
 
 include '../includes/config.php';
 include '../includes/header.php';

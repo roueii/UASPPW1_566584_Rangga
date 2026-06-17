@@ -1,15 +1,15 @@
-/* assets/js/app.js */
+
 $(document).ready(function() {
     
-    // --- Mobile Menu Toggle ---
+    
     $('.menu-toggle').on('click', function() {
         $('.nav-links').toggleClass('active');
         $(this).toggleClass('open');
     });
 
-    // --- Toast Notification Helper ---
+    
     function showToast(message, type = 'success') {
-        // Create container if not exists
+        
         if ($('.toast-container').length === 0) {
             $('body').append('<div class="toast-container"></div>');
         }
@@ -25,7 +25,7 @@ $(document).ready(function() {
         const $toast = $(toastHtml);
         $('.toast-container').append($toast);
 
-        // Remove toast after 3 seconds
+        
         setTimeout(function() {
             $toast.fadeOut(300, function() {
                 $(this).remove();
@@ -33,7 +33,7 @@ $(document).ready(function() {
         }, 3000);
     }
 
-    // --- AJAX: Add Menu to Cart ---
+    
     $('.btn-add-cart').on('click', function(e) {
         e.preventDefault();
         const $btn = $(this);
@@ -55,7 +55,7 @@ $(document).ready(function() {
                 
                 if (response.success) {
                     showToast(`${menuName} berhasil ditambahkan!`, 'success');
-                    // Update cart badge
+                    
                     updateCartBadge(response.cart_count);
                 } else {
                     showToast(response.message || 'Gagal menambahkan item.', 'error');
@@ -68,7 +68,7 @@ $(document).ready(function() {
         });
     });
 
-    // --- Helper: Update Cart Badge Count ---
+    
     function updateCartBadge(count) {
         let $badge = $('.cart-count');
         if (count > 0) {
@@ -82,17 +82,17 @@ $(document).ready(function() {
         }
     }
 
-    // --- Page: Cart Interaction ---
-    // Increase / Decrease Quantity
+    
+    
     $('.cart-layout').on('click', '.qty-btn', function() {
         const $btn = $(this);
         const menuId = $btn.data('id');
-        const change = $btn.data('change'); // 1 or -1
+        const change = $btn.data('change'); 
         const $qtyVal = $btn.siblings('.qty-val');
         const currentQty = parseInt($qtyVal.text());
         const newQty = currentQty + change;
 
-        if (newQty < 1) return; // Use remove button instead
+        if (newQty < 1) return; 
 
         $.ajax({
             url: 'cart_action.php',
@@ -107,7 +107,7 @@ $(document).ready(function() {
                 if (response.success) {
                     $qtyVal.text(newQty);
                     
-                    // Update subtotals and totals
+                    
                     updateCartTotals(response);
                     showToast('Jumlah pesanan diperbarui!', 'success');
                 } else {
@@ -120,7 +120,7 @@ $(document).ready(function() {
         });
     });
 
-    // Remove Item
+    
     $('.cart-layout').on('click', '.btn-remove', function() {
         const $btn = $(this);
         const menuId = $btn.data('id');
@@ -139,7 +139,7 @@ $(document).ready(function() {
                     $itemRow.fadeOut(300, function() {
                         $(this).remove();
                         if ($('.cart-item').length === 0) {
-                            // Empty cart reload
+                            
                             location.reload();
                         } else {
                             updateCartTotals(response);
@@ -156,12 +156,12 @@ $(document).ready(function() {
         });
     });
 
-    // Helper: Update totals in UI
+    
     function updateCartTotals(data) {
-        // Update Cart Badge Count
+        
         updateCartBadge(data.cart_count);
 
-        // Update each item row price if applicable
+        
         if (data.items) {
             $.each(data.items, function(id, item) {
                 const $itemRow = $(`.cart-item[data-id="${id}"]`);
@@ -170,7 +170,7 @@ $(document).ready(function() {
             });
         }
 
-        // Update overall Summary
+        
         if (data.total_harga) {
             const formattedTotal = 'Rp ' + parseFloat(data.total_harga).toLocaleString('id-ID');
             $('.summary-val.subtotal').text(formattedTotal);
@@ -178,23 +178,23 @@ $(document).ready(function() {
         }
     }
 
-    // --- Page: Payment Method Switcher ---
+    
     $('.method-option').on('click', function() {
         const $opt = $(this);
-        const method = $opt.data('method'); // 'Cash', 'Transfer', 'QRIS'
+        const method = $opt.data('method'); 
 
-        // Highlight selected option
+        
         $('.method-option').removeClass('selected');
         $opt.addClass('selected');
 
-        // Update hidden field value
+        
         $('#metode_pembayaran').val(method);
 
-        // Toggle info boxes
+        
         $('.payment-details-box').removeClass('active');
         $(`#box-${method.toLowerCase()}`).addClass('active');
 
-        // Optional payment proof field requirements
+        
         if (method === 'Cash') {
             $('#bukti_pembayaran_group').slideUp();
             $('#bukti_pembayaran').prop('required', false);
@@ -204,7 +204,7 @@ $(document).ready(function() {
         }
     });
 
-    // Form input file change feedback
+    
     $('#bukti_pembayaran').on('change', function() {
         const fileName = $(this).val().split('\\').pop();
         if (fileName) {
@@ -223,7 +223,7 @@ $(document).ready(function() {
         }
     });
 
-    // --- Native JS: Checkout Form Validation ---
+    
     const checkoutForm = document.getElementById('checkoutForm');
     if (checkoutForm) {
         checkoutForm.addEventListener('submit', function(event) {
@@ -235,7 +235,7 @@ $(document).ready(function() {
             const errName = document.getElementById('err-nama_pelanggan');
             const errPhone = document.getElementById('err-telepon');
             
-            // Validasi Nama Lengkap
+            
             if (nameInput.value.trim().length < 3) {
                 errName.textContent = 'Nama lengkap minimal harus 3 karakter.';
                 errName.style.display = 'block';
@@ -246,7 +246,7 @@ $(document).ready(function() {
                 nameInput.style.borderColor = 'rgba(111, 190, 178, 0.4)';
             }
             
-            // Validasi Nomor Telepon (Opsional, jika diisi harus angka dan minimal 10 digit)
+            
             const phoneVal = phoneInput.value.trim();
             if (phoneVal !== '') {
                 const phoneRegex = /^[0-9]+$/;
@@ -265,7 +265,7 @@ $(document).ready(function() {
             }
             
             if (!isValid) {
-                event.preventDefault(); // Batalkan pengiriman form jika tidak valid
+                event.preventDefault(); 
             }
         });
     }

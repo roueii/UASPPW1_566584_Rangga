@@ -1,4 +1,4 @@
-/* assets/css/style.css */
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
 :root {
@@ -25,7 +25,7 @@
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Base Styles */
+
 * {
     margin: 0;
     padding: 0;
@@ -46,7 +46,7 @@ a {
     transition: var(--transition);
 }
 
-/* App Header & Navbar */
+
 header {
     background-color: rgba(255, 250, 243, 0.85);
     backdrop-filter: blur(12px);
@@ -208,7 +208,7 @@ header {
     transform: translateY(-2px);
 }
 
-/* Mobile Menu Toggle */
+
 .menu-toggle {
     display: none;
     flex-direction: column;
@@ -225,7 +225,7 @@ header {
     transition: var(--transition);
 }
 
-/* Hero Section */
+
 .hero {
     max-width: 1200px;
     margin: 40px auto;
@@ -308,7 +308,7 @@ header {
     opacity: 0.6;
 }
 
-/* Section Title */
+
 .section-header {
     text-align: center;
     max-width: 600px;
@@ -339,7 +339,7 @@ header {
     border-radius: 2px;
 }
 
-/* Features Grid */
+
 .features {
     max-width: 1200px;
     margin: 40px auto;
@@ -381,7 +381,7 @@ header {
     font-size: 0.95rem;
 }
 
-/* Menu Page & Cards */
+
 .menu-grid {
     max-width: 1200px;
     margin: 0 auto 80px;
@@ -508,14 +508,14 @@ header {
     cursor: not-allowed;
 }
 
-/* Page Layouts & Containers */
+
 .container {
     max-width: 1200px;
     margin: 40px auto 80px;
     padding: 0 24px;
 }
 
-/* Cart Page */
+
 .cart-layout {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
@@ -623,7 +623,7 @@ header {
     transform: scale(1.1);
 }
 
-/* Forms */
+
 .form-group {
     margin-bottom: 20px;
 }
@@ -673,7 +673,7 @@ header {
     padding-top: 16px;
 }
 
-/* Payment Page */
+
 .payment-layout {
     max-width: 700px;
     margin: 40px auto 80px;
@@ -730,7 +730,7 @@ header {
     box-shadow: var(--shadow-sm);
 }
 
-/* Custom Upload Styling */
+
 .file-upload-wrapper {
     position: relative;
     width: 100%;
@@ -772,7 +772,7 @@ header {
     color: var(--text-light);
 }
 
-/* Toast Notification */
+
 .toast-container {
     position: fixed;
     bottom: 24px;
@@ -805,7 +805,7 @@ header {
     border-left-color: var(--danger);
 }
 
-/* Dashboard / Tables */
+
 .dashboard-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -926,7 +926,7 @@ tr:hover td {
     margin-bottom: 24px;
 }
 
-/* Footer */
+
 footer {
     background-color: var(--primary);
     color: #FFFFFF;
@@ -996,7 +996,7 @@ footer {
     color: rgba(255, 255, 255, 0.7);
 }
 
-/* Animations */
+
 @keyframes popIn {
     0% { transform: scale(0); opacity: 0; }
     80% { transform: scale(1.1); }
@@ -1018,7 +1018,7 @@ footer {
     100% { transform: translateX(0); opacity: 1; }
 }
 
-/* Responsive Styles */
+
 @media (max-width: 992px) {
     .hero {
         grid-template-columns: 1fr;
@@ -1047,7 +1047,7 @@ footer {
 
 @media (max-width: 768px) {
     .nav-links {
-        display: none; /* Will toggle via class in JS */
+        display: none; 
         flex-direction: column;
         position: absolute;
         top: 80px;

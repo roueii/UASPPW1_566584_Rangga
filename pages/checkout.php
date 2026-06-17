@@ -1,6 +1,6 @@
 <?php
-// pages/checkout.php
-// Pemrosesan Checkout Transaksi Pelanggan
+
+
 
 include '../includes/config.php';
 
