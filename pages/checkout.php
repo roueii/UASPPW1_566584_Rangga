@@ -1,5 +1,8 @@
 <?php
-include 'config/db.php';
+// pages/checkout.php
+// Pemrosesan Checkout Transaksi Pelanggan
+
+include '../includes/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

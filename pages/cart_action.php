@@ -1,6 +1,9 @@
 <?php
+// pages/cart_action.php
+// Pemrosesan Aksi Keranjang AJAX
+
 header('Content-Type: application/json');
-include 'config/db.php';
+include '../includes/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

@@ -1,8 +1,8 @@
 <?php
-// admin/login.php
+// pages/admin/login.php
 // Halaman Login Admin Sejenak Rasa
 
-include_once '../config.php';
+include_once '../../includes/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Login Admin - Sejenak Rasa</title>
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
         .login-container {
             min-height: 100vh;
@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="login-container">
     <div class="card login-card">
         <div style="text-align: center; margin-bottom: 24px;">
-            <img src="../assets/images/Logo_Sejenak_Rasa.png" alt="Logo Sejenak Rasa" class="logo-img" style="height: 70px; margin-bottom: 12px;">
+            <img src="../../assets/img/Logo_Sejenak_Rasa.png" alt="Logo Sejenak Rasa" class="logo-img" style="height: 70px; margin-bottom: 12px;">
             <h2 style="font-family: var(--font-serif); color: var(--primary);">Login Admin</h2>
             <p style="color: var(--text-light); font-size: 0.9rem;">Kelola Menu & Pesanan Sejenak Rasa</p>
         </div>
@@ -107,13 +107,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
         
         <div style="text-align: center; margin-top: 24px;">
-            <a href="../index.php" style="font-size: 0.9rem; color: var(--primary); font-weight: 600; text-decoration: none;">← Kembali ke Beranda</a>
+            <a href="../../index.php" style="font-size: 0.9rem; color: var(--primary); font-weight: 600; text-decoration: none;">← Kembali ke Beranda</a>
         </div>
     </div>
 </div>
 
 <!-- Native JS Validation Script -->
-<script src="../assets/js/admin_validation.js"></script>
+<script src="../../assets/js/admin_validation.js"></script>
 
 </body>
 </html>

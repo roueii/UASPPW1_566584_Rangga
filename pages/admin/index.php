@@ -1,8 +1,8 @@
 <?php
-// admin/index.php
+// pages/admin/index.php
 // Dashboard Utama Admin Sejenak Rasa
 
-include '../config/db.php';
+include '../../includes/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -36,7 +36,6 @@ try {
 }
 
 // 3. Ambil data Riwayat Pesanan dengan Kueri Kompleks (JOIN 5 Tabel)
-// Menggabungkan: pelanggan, pesanan, detail_pesanan, menu, dan pembayaran
 try {
     $stmt_orders = $pdo->query("
         SELECT 
@@ -72,7 +71,7 @@ try {
     <title>Dashboard Admin - Sejenak Rasa</title>
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
         .admin-header {
             background-color: var(--primary);
@@ -97,6 +96,7 @@ try {
             color: var(--primary-dark);
             font-weight: 700;
             font-size: 0.95rem;
+            text-decoration: none;
         }
         .admin-nav-bar a:hover, .admin-nav-bar a.active {
             color: var(--primary);
@@ -121,7 +121,7 @@ try {
     </div>
     <div style="display: flex; align-items: center; gap: 15px;">
         <span style="font-weight: 600;">Halo, <?php echo htmlspecialchars($_SESSION['admin_name']); ?>!</span>
-        <a href="logout.php" class="btn-secondary" style="border-color: white; color: white !important; font-size: 0.85rem; padding: 6px 12px;">Keluar</a>
+        <a href="logout.php" class="btn-secondary" style="border-color: white; color: white !important; font-size: 0.85rem; padding: 6px 12px; text-decoration: none;">Keluar</a>
     </div>
 </div>
 
@@ -130,7 +130,7 @@ try {
     <a href="index.php" class="active">📊 Dashboard</a>
     <a href="orders.php">🛒 Kelola Pesanan</a>
     <a href="menu.php">🍗 Kelola Menu</a>
-    <a href="../index.php" target="_blank">🌐 Lihat Website</a>
+    <a href="../../index.php" target="_blank">🌐 Lihat Website</a>
 </div>
 
 <div class="container">
@@ -187,7 +187,7 @@ try {
                 <p style="color: var(--text-light); text-align: center; padding: 20px;">Belum ada pesanan masuk.</p>
             <?php else: ?>
                 <div class="table-responsive">
-                    <table>
+                    <table class="table table-hover">
                         <thead>
                             <tr>
                                 <th>Invoice</th>
@@ -217,7 +217,7 @@ try {
                                         </span>
                                     </td>
                                     <td>
-                                        <a href="orders.php?id_pesanan=<?php echo $o['id_pesanan']; ?>" class="btn-primary" style="font-size: 0.75rem; padding: 6px 10px; border-radius: 4px; box-shadow: none;">
+                                        <a href="orders.php?id_pesanan=<?php echo $o['id_pesanan']; ?>" class="btn-primary" style="font-size: 0.75rem; padding: 6px 10px; border-radius: 4px; box-shadow: none; text-decoration: none;">
                                             Detail
                                         </a>
                                     </td>
@@ -236,7 +236,7 @@ try {
                 <p style="color: var(--text-light); text-align: center; padding: 20px;">Belum ada data pendapatan harian yang tercatat.</p>
             <?php else: ?>
                 <div class="table-responsive">
-                    <table>
+                    <table class="table table-hover">
                         <thead>
                             <tr>
                                 <th>Tanggal</th>

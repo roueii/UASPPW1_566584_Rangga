@@ -1,12 +1,15 @@
 <?php
-include 'config/db.php';
-include 'includes/header.php';
+// pages/payment.php
+// Halaman Petunjuk & Konfirmasi Pembayaran Pelanggan
+
+include '../includes/config.php';
+include '../includes/header.php';
 
 $id_pesanan = isset($_GET['id_pesanan']) ? (int)$_GET['id_pesanan'] : 0;
 
 if ($id_pesanan <= 0) {
     echo "<div class='container'><div class='card' style='text-align:center;'><h3 style='color:var(--danger);'>ID Pesanan tidak valid.</h3></div></div>";
-    include 'includes/footer.php';
+    include '../includes/footer.php';
     exit;
 }
 
@@ -29,7 +32,7 @@ try {
 
 if (!$order) {
     echo "<div class='container'><div class='card' style='text-align:center;'><h3 style='color:var(--danger);'>Pesanan tidak ditemukan.</h3></div></div>";
-    include 'includes/footer.php';
+    include '../includes/footer.php';
     exit;
 }
 
@@ -55,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_proof'])) {
             $msg_type = 'error';
         } else {
             $new_file_name = "proof_" . $id_pesanan . "_" . time() . "." . $file_ext;
-            $upload_dir = "uploads/payments/";
+            $upload_dir = "../assets/img/payments/";
             
             if (move_uploaded_file($file_tmp, $upload_dir . $new_file_name)) {
                 try {
@@ -163,7 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_proof'])) {
 
                 <div id="box-qris" class="payment-details-box">
                     <p style="text-align: center; margin-bottom: 12px;">Scan kode QRIS di bawah ini menggunakan aplikasi e-wallet (GoPay, OVO, Dana, LinkAja) atau m-Banking Anda:</p>
-                    <img src="assets/images/mock_qris.png" alt="QRIS Code Sejenak Rasa" class="qr-code-img">
+                    <img src="../assets/img/mock_qris.png" alt="QRIS Code Sejenak Rasa" class="qr-code-img">
                 </div>
 
                 <div id="box-cash" class="payment-details-box">
@@ -174,7 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_proof'])) {
                     <label style="font-weight: 700;">Unggah Bukti Pembayaran *</label>
                     <?php if (!empty($order['bukti_pembayaran'])): ?>
                         <div style="margin-bottom: 12px; display: flex; align-items: center; gap: 16px; background: var(--bg-warm); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--accent);">
-                            <img src="uploads/payments/<?php echo htmlspecialchars($order['bukti_pembayaran']); ?>" alt="Bukti Pembayaran" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #CCC;">
+                            <img src="../assets/img/payments/<?php echo htmlspecialchars($order['bukti_pembayaran']); ?>" alt="Bukti Pembayaran" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #CCC;">
                             <div>
                                 <p style="font-weight: 600; color: var(--primary);">Bukti pembayaran telah diunggah.</p>
                                 <p style="font-size: 0.8rem; color: var(--text-light);">Anda dapat mengunggah bukti baru untuk mengganti file sebelumnya.</p>
@@ -190,7 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_proof'])) {
                     </div>
                 </div>
 
-                <button type="submit" name="upload_proof" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 24px; padding: 14px;">
+                <button type="submit" name="upload_proof" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 24px; padding: 14px; border: none;">
                     Kirim Bukti Pembayaran
                 </button>
             </form>
@@ -199,12 +202,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_proof'])) {
         <div class="card" style="text-align: center; border-color: var(--success); background-color: rgba(61,139,122,0.05);">
             <p style="font-size: 1.25rem; font-weight: 700; color: var(--success); margin-bottom: 8px;">✓ Pembayaran Terkonfirmasi!</p>
             <p>Terima kasih! Pembayaran Anda telah kami terima dan pesanan Anda sedang kami proses.</p>
-            <a href="menu.php" class="btn-primary" style="margin-top: 20px;">Pesan Menu Lainnya</a>
+            <a href="menu.php" class="btn-primary" style="margin-top: 20px; text-decoration: none;">Pesan Menu Lainnya</a>
         </div>
     <?php endif; ?>
 
 </div>
 
 <?php
-include 'includes/footer.php';
+include '../includes/footer.php';
 ?>

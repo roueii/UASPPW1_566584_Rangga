@@ -1,9 +1,9 @@
 <?php
-// menu.php
+// pages/menu.php
 // Katalog Menu dengan Fitur Search & Pagination Sederhana (Bootstrap + Custom CSS)
 
-include_once 'config.php';
-include 'includes/header.php';
+include_once '../includes/config.php';
+include '../includes/header.php';
 
 // Pagination setup
 $limit = 6;
@@ -73,7 +73,7 @@ try {
     <div class="container text-center">
         <div class="card" style="border-color: var(--danger); background-color: rgba(224, 122, 95, 0.05); max-width: 600px; margin: 0 auto;">
             <h3 style="color: var(--danger); font-family: var(--font-serif); margin-bottom: 12px;">Gagal Memuat Menu</h3>
-            <p>Pastikan Anda telah membuat database <code>sejenak_rasa</code> di Laragon dan mengeksekusi script DDL migrasi.</p>
+            <p>Pastikan Anda telah membuat database <code>sejenak_rasa</code> di Laragon dan mengeksekusi script database.sql.</p>
             <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 10px;">Detail Error: <?php echo htmlspecialchars($error_msg); ?></p>
         </div>
     </div>
@@ -86,7 +86,7 @@ try {
                 <a href="menu.php" class="btn btn-primary mt-3" style="box-shadow: none;">Lihat Semua Menu</a>
             <?php else: ?>
                 <p>Database berhasil dihubungkan, namun tabel <code>menu</code> masih kosong.</p>
-                <p>Silakan eksekusi script seeder <code>Query/3_sample_data.sql</code> untuk menambahkan menu contoh.</p>
+                <p>Silakan eksekusi script seeder <code>database.sql</code> untuk menambahkan menu contoh.</p>
             <?php endif; ?>
         </div>
     </div>
@@ -96,10 +96,10 @@ try {
         <?php foreach ($menus as $menu): ?>
             <?php 
                 $is_tersedia = ($menu['status_menu'] === 'Tersedia' && $menu['stok'] > 0);
-                $image_path = "uploads/menu/" . htmlspecialchars($menu['foto']);
+                $image_path = "../assets/img/menu/" . htmlspecialchars($menu['foto']);
             
                 if (!file_exists($image_path) || empty($menu['foto'])) {
-                    $image_path = "assets/images/Logo_Sejenak_Rasa.png";
+                    $image_path = "../assets/img/Logo_Sejenak_Rasa.png";
                 }
             ?>
             <div class="menu-card">
@@ -160,5 +160,5 @@ try {
 <?php endif; ?>
 
 <?php
-include 'includes/footer.php';
+include '../includes/footer.php';
 ?>

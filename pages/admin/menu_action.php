@@ -1,8 +1,8 @@
 <?php
-// admin/menu_action.php
+// pages/admin/menu_action.php
 // Pemrosesan Aksi CRUD Menu (Insert, Update, Delete) & Upload Foto
 
-include '../config/db.php';
+include '../../includes/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -45,7 +45,7 @@ try {
             $allowed_exts = ['jpg', 'jpeg', 'png'];
             if (in_array($file_ext, $allowed_exts)) {
                 $new_file_name = "menu_" . time() . "." . $file_ext;
-                $upload_dir = "../uploads/menu/";
+                $upload_dir = "../../assets/img/menu/";
                 if (move_uploaded_file($file_tmp, $upload_dir . $new_file_name)) {
                     $foto_name = $new_file_name;
                 }
@@ -84,7 +84,7 @@ try {
             $allowed_exts = ['jpg', 'jpeg', 'png'];
             if (in_array($file_ext, $allowed_exts)) {
                 $new_file_name = "menu_" . time() . "." . $file_ext;
-                $upload_dir = "../uploads/menu/";
+                $upload_dir = "../../assets/img/menu/";
                 if (move_uploaded_file($file_tmp, $upload_dir . $new_file_name)) {
                     // Hapus file foto lama jika ada
                     if (!empty($foto_name) && file_exists($upload_dir . $foto_name)) {
@@ -113,8 +113,8 @@ try {
         $menu = $stmt_old->fetch();
 
         if ($menu) {
-            if (!empty($menu['foto']) && file_exists("../uploads/menu/" . $menu['foto'])) {
-                @unlink("../uploads/menu/" . $menu['foto']);
+            if (!empty($menu['foto']) && file_exists("../../assets/img/menu/" . $menu['foto'])) {
+                @unlink("../../assets/img/menu/" . $menu['foto']);
             }
 
             // Hapus dari DB

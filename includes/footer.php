@@ -1,5 +1,6 @@
 <?php
 // includes/footer.php
+// Template footer dengan resolusi jalur dinamis
 ?>
 <footer>
     <div class="footer-content">
@@ -11,9 +12,9 @@
         <div class="footer-section">
             <h3>Tautan Cepat</h3>
             <ul>
-                <li><a href="index.php">Beranda</a></li>
-                <li><a href="menu.php">Menu Kami</a></li>
-                <li><a href="cart.php">Keranjang Belanja</a></li>
+                <li><a href="<?php echo $root_prefix; ?>index.php">Beranda</a></li>
+                <li><a href="<?php echo $root_prefix; ?>pages/menu.php">Menu Kami</a></li>
+                <li><a href="<?php echo $root_prefix; ?>pages/cart.php">Keranjang Belanja</a></li>
             </ul>
         </div>
         
@@ -35,8 +36,7 @@
 <!-- jQuery, Bootstrap 5 & Custom App JS -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="<?php echo $root_prefix; ?>assets/js/app.js"></script>
 
 </body>
 </html>
-

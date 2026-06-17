@@ -1,4 +1,7 @@
 <?php
+// index.php
+// Halaman Beranda Pelanggan Sejenak Rasa
+
 include 'includes/header.php';
 ?>
 
@@ -10,14 +13,14 @@ include 'includes/header.php';
             Hidangan ayam bakar lezat berlumur bumbu rempah tradisional pilihan yang dipanggang sempurna. Tempat terbaik untuk rehat sejenak menikmati hidangan istimewa bersama kerabat.
         </p>
         <div class="hero-actions">
-            <a href="menu.php" class="btn-primary">Pesan Sekarang</a>
+            <a href="pages/menu.php" class="btn-primary">Pesan Sekarang</a>
             <a href="#tentang-kami" class="btn-secondary">Pelajari Selengkapnya</a>
         </div>
     </div>
     
     <div class="hero-image-container">
         <div class="hero-blob"></div>
-        <img src="assets/images/Logo_Sejenak_Rasa.png" alt="Ayam Bakar Sejenak Rasa" class="hero-image">
+        <img src="assets/img/Logo_Sejenak_Rasa.png" alt="Ayam Bakar Sejenak Rasa" class="hero-image">
     </div>
 </section>
 

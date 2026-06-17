@@ -1,8 +1,8 @@
 <?php
-// admin/orders.php
+// pages/admin/orders.php
 // Kelola & Update Status Pesanan Pelanggan
 
-include '../config/db.php';
+include '../../includes/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -95,7 +95,7 @@ if ($id_pesanan > 0) {
     <title>Kelola Pesanan - Sejenak Rasa</title>
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
         .admin-header {
             background-color: var(--primary);
@@ -120,6 +120,7 @@ if ($id_pesanan > 0) {
             color: var(--primary-dark);
             font-weight: 700;
             font-size: 0.95rem;
+            text-decoration: none;
         }
         .admin-nav-bar a:hover, .admin-nav-bar a.active {
             color: var(--primary);
@@ -133,7 +134,7 @@ if ($id_pesanan > 0) {
     <h1>Sejenak Rasa - Control Panel</h1>
     <div style="display: flex; align-items: center; gap: 15px;">
         <span style="font-weight: 600;">Halo, <?php echo htmlspecialchars($_SESSION['admin_name']); ?>!</span>
-        <a href="logout.php" class="btn-secondary" style="border-color: white; color: white !important; font-size: 0.85rem; padding: 6px 12px;">Keluar</a>
+        <a href="logout.php" class="btn-secondary" style="border-color: white; color: white !important; font-size: 0.85rem; padding: 6px 12px; text-decoration: none;">Keluar</a>
     </div>
 </div>
 
@@ -141,7 +142,7 @@ if ($id_pesanan > 0) {
     <a href="index.php">📊 Dashboard</a>
     <a href="orders.php" class="active">🛒 Kelola Pesanan</a>
     <a href="menu.php">🍗 Kelola Menu</a>
-    <a href="../index.php" target="_blank">🌐 Lihat Website</a>
+    <a href="../../index.php" target="_blank">🌐 Lihat Website</a>
 </div>
 
 <div class="container">
@@ -157,7 +158,7 @@ if ($id_pesanan > 0) {
     <?php if ($order): ?>
         <!-- VIEW 1: DETAILED SINGLE ORDER VIEW -->
         <div style="margin-bottom: 20px;">
-            <a href="orders.php" style="font-weight: 600; color: var(--primary);">&larr; Kembali ke Daftar Pesanan</a>
+            <a href="orders.php" style="font-weight: 600; color: var(--primary); text-decoration: none;">&larr; Kembali ke Daftar Pesanan</a>
         </div>
         
         <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start;">
@@ -245,7 +246,7 @@ if ($id_pesanan > 0) {
                             <p style="font-size: 0.9rem;"><strong>Jumlah Bayar:</strong> Rp <?php echo number_format($order['total_harga'], 0, ',', '.'); ?></p>
                         </div>
                         
-                        <button type="submit" name="update_status" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+                        <button type="submit" name="update_status" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px; border: none;">
                             Simpan Perubahan Status
                         </button>
                     </form>
@@ -258,9 +259,9 @@ if ($id_pesanan > 0) {
                         <p style="color: var(--text-light); text-align: center; padding: 20px;">Belum ada bukti pembayaran yang diunggah oleh pelanggan.</p>
                     <?php else: ?>
                         <div style="text-align: center;">
-                            <img src="../uploads/payments/<?php echo htmlspecialchars($order['bukti_pembayaran']); ?>" alt="Bukti Pembayaran" style="max-width: 100%; max-height: 400px; border-radius: var(--radius-sm); border: 2px solid var(--accent); box-shadow: var(--shadow-sm);">
+                            <img src="../../assets/img/payments/<?php echo htmlspecialchars($order['bukti_pembayaran']); ?>" alt="Bukti Pembayaran" style="max-width: 100%; max-height: 400px; border-radius: var(--radius-sm); border: 2px solid var(--accent); box-shadow: var(--shadow-sm);">
                             <div style="margin-top: 12px;">
-                                <a href="../uploads/payments/<?php echo htmlspecialchars($order['bukti_pembayaran']); ?>" target="_blank" class="btn-secondary" style="font-size: 0.85rem; padding: 8px 16px;">
+                                <a href="../../assets/img/payments/<?php echo htmlspecialchars($order['bukti_pembayaran']); ?>" target="_blank" class="btn-secondary" style="font-size: 0.85rem; padding: 8px 16px; text-decoration: none;">
                                     Buka Gambar di Tab Baru
                                 </a>
                             </div>
@@ -308,7 +309,7 @@ if ($id_pesanan > 0) {
                                         </span>
                                     </td>
                                     <td>
-                                        <a href="orders.php?id_pesanan=<?php echo $o['id_pesanan']; ?>" class="btn-primary" style="font-size: 0.8rem; padding: 6px 12px; box-shadow: none;">
+                                        <a href="orders.php?id_pesanan=<?php echo $o['id_pesanan']; ?>" class="btn btn-primary text-white text-decoration-none" style="font-size: 0.8rem; padding: 6px 12px; box-shadow: none;">
                                             Detail & Aksi
                                         </a>
                                     </td>

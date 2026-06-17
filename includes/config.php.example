@@ -1,6 +1,6 @@
 <?php
-// config.php.example
-// Salin file ini menjadi config.php dan sesuaikan dengan kredensial database Anda
+// includes/config.php.example
+// Salin file ini menjadi config.php di folder includes/ dan sesuaikan dengan kredensial database Anda
 
 $host = '127.0.0.1';
 $db   = 'sejenak_rasa';

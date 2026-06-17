@@ -1,6 +1,9 @@
 <?php
-include 'config/db.php';
-include 'includes/header.php';
+// pages/cart.php
+// Halaman Keranjang Belanja Pelanggan
+
+include '../includes/config.php';
+include '../includes/header.php';
 
 $cart_items = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
 $total_harga = 0;
@@ -21,7 +24,7 @@ foreach ($cart_items as $item) {
             <div style="font-size: 3rem; margin-bottom: 20px;">🛒</div>
             <h3>Keranjang Anda Kosong</h3>
             <p style="color: var(--text-light); margin-bottom: 24px;">Anda belum menambahkan hidangan apa pun ke dalam keranjang belanja.</p>
-            <a href="menu.php" class="btn-primary">Lihat Katalog Menu</a>
+            <a href="menu.php" class="btn-primary" style="text-decoration: none;">Lihat Katalog Menu</a>
         </div>
     <?php else: ?>
         <div class="cart-layout">
@@ -33,9 +36,9 @@ foreach ($cart_items as $item) {
                             $stmt = $pdo->prepare("SELECT foto FROM menu WHERE id_menu = ?");
                             $stmt->execute([$id_menu]);
                             $menu = $stmt->fetch();
-                            $image_path = "uploads/menu/" . htmlspecialchars($menu['foto'] ?? '');
+                            $image_path = "../assets/img/menu/" . htmlspecialchars($menu['foto'] ?? '');
                             if (!file_exists($image_path) || empty($menu['foto'])) {
-                                $image_path = "assets/images/Logo_Sejenak_Rasa.png";
+                                $image_path = "../assets/img/Logo_Sejenak_Rasa.png";
                             }
                         ?>
                         <div class="cart-item" data-id="<?php echo $id_menu; ?>">
@@ -89,7 +92,6 @@ foreach ($cart_items as $item) {
                         <label for="alamat">Nomor Meja / Alamat Pengiriman (Opsional)</label>
                         <textarea id="alamat" name="alamat" class="form-control" rows="3" placeholder="Masukkan nomor meja Anda (jika makan di tempat) atau alamat lengkap pengiriman"></textarea>
                     </div>
-
                     
                     <div class="checkout-summary" style="margin-top: 32px;">
                         <h3 class="card-title" style="font-size: 1.2rem; margin-bottom: 16px; border-bottom: 1px dashed var(--accent);">Ringkasan Biaya</h3>
@@ -104,7 +106,7 @@ foreach ($cart_items as $item) {
                             <span class="summary-val total">Rp <?php echo number_format($total_harga, 0, ',', '.'); ?></span>
                         </div>
                         
-                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 24px; padding: 14px;">
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 24px; padding: 14px; border: none;">
                             Buat Pesanan Sekarang
                         </button>
                     </div>
@@ -115,5 +117,5 @@ foreach ($cart_items as $item) {
 </div>
 
 <?php
-include 'includes/footer.php';
+include '../includes/footer.php';
 ?>

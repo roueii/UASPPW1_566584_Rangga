@@ -2,14 +2,13 @@
 # UAS PBD X PPW - Sejenak Rasa
 
 # Exclude sensitive configuration files
-config.php
-config/db.php
+includes/config.php
 
 # Exclude uploaded media assets (user generated content)
-uploads/menu/*
-uploads/payments/*
-!uploads/menu/.gitkeep
-!uploads/payments/.gitkeep
+assets/img/menu/*
+assets/img/payments/*
+!assets/img/menu/.gitkeep
+!assets/img/payments/.gitkeep
 
 # OS specific files
 Thumbs.db

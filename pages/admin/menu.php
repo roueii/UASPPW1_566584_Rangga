@@ -1,8 +1,8 @@
 <?php
-// admin/menu.php
+// pages/admin/menu.php
 // Kelola Menu Restoran (CRUD UI, Foto Menu, Search, & Pagination Sederhana)
 
-include_once '../config.php';
+include_once '../../includes/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -87,7 +87,7 @@ try {
     <title>Kelola Menu - Sejenak Rasa</title>
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
     <style>
         .admin-header {
             background-color: var(--primary);
@@ -134,7 +134,7 @@ try {
     <a href="index.php">📊 Dashboard</a>
     <a href="orders.php">🛒 Kelola Pesanan</a>
     <a href="menu.php" class="active">🍗 Kelola Menu</a>
-    <a href="../index.php" target="_blank">🌐 Lihat Website</a>
+    <a href="../../index.php" target="_blank">🌐 Lihat Website</a>
 </div>
 
 <div class="container">
@@ -199,7 +199,7 @@ try {
                     <label>Foto Hidangan</label>
                     <?php if ($menu_data && !empty($menu_data['foto'])): ?>
                         <div style="margin-bottom: 12px;">
-                            <img src="../uploads/menu/<?php echo htmlspecialchars($menu_data['foto']); ?>" alt="Foto Menu" style="width: 120px; height: 100px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--accent);">
+                            <img src="../../assets/img/menu/<?php echo htmlspecialchars($menu_data['foto']); ?>" alt="Foto Menu" style="width: 120px; height: 100px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--accent);">
                             <p style="font-size: 0.85rem; color: var(--text-light);">Gambar saat ini. Unggah baru untuk mengganti.</p>
                         </div>
                     <?php endif; ?>
@@ -258,9 +258,9 @@ try {
                         <tbody>
                             <?php foreach ($menus as $m): ?>
                                 <?php
-                                    $image_path = "../uploads/menu/" . htmlspecialchars($m['foto']);
+                                    $image_path = "../../assets/img/menu/" . htmlspecialchars($m['foto']);
                                     if (!file_exists($image_path) || empty($m['foto'])) {
-                                        $image_path = "../assets/images/Logo_Sejenak_Rasa.png";
+                                        $image_path = "../../assets/img/Logo_Sejenak_Rasa.png";
                                     }
                                 ?>
                                 <tr>
@@ -330,7 +330,7 @@ try {
 </div>
 
 <!-- Native JS Validation & UI Script -->
-<script src="../assets/js/admin_validation.js"></script>
+<script src="../../assets/js/admin_validation.js"></script>
 
 </body>
 </html>
